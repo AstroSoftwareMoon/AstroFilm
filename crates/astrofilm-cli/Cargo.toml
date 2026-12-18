@@ -1,0 +1,21 @@
+[package]
+name = "astrofilm-cli"
+description = "AstroFilm sin interfaz: render, IA, MCP y automatización desde la terminal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "astrofilm-cli"
+path = "src/main.rs"
+
+[dependencies]
+astrofilm-core.workspace = true
+astrofilm-media.workspace = true
+astrofilm-render.workspace = true
+astrofilm-ai.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+clap = { version = "4", features = ["derive"] }

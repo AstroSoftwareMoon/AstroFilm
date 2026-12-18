@@ -1,0 +1,25 @@
+[package]
+name = "astrofilm-ai"
+description = "La IA de AstroFilm: herramientas de edición, copiloto local, Claude, proveedores compatibles con OpenAI/Ollama, transcripción y servidor MCP"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["claude"]
+claude = ["dep:anthropic", "dep:tokio"]
+
+[dependencies]
+astrofilm-core.workspace = true
+astrofilm-media.workspace = true
+astrofilm-analysis.workspace = true
+astrofilm-render.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+log.workspace = true
+ureq = { version = "3", features = ["json"] }
+anthropic = { version = "0.2", optional = true }
+tokio = { version = "1", features = ["rt", "macros"], optional = true }

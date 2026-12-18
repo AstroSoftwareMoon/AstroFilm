@@ -1,0 +1,4 @@
+/target
+*.astrofilm.bak
+/out
+/dist

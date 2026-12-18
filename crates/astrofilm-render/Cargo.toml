@@ -1,0 +1,13 @@
+[package]
+name = "astrofilm-render"
+description = "Compositor por CPU de AstroFilm: transformaciones, color, LUT, croma, títulos, transiciones y mezcla de audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+astrofilm-core.workspace = true
+rayon.workspace = true
+ab_glyph.workspace = true

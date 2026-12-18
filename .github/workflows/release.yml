@@ -1,8 +1,12 @@
 name: Release AstroFilm
 
-# Se lanza al publicar una release (o a mano con la etiqueta) y sube los
-# binarios de Windows, macOS (Apple Silicon e Intel) y Linux, con SHA256SUMS.txt.
+# Se lanza al subir una etiqueta v*, al publicar una release o a mano (Actions →
+# Release AstroFilm → Run workflow). Crea la release si no existe, con las notas
+# de .github/release-notes.md, y sube los binarios de Windows, macOS (Apple
+# Silicon e Intel) y Linux, con SHA256SUMS.txt.
 on:
+  push:
+    tags: ["v*"]
   release:
     types: [published]
   workflow_dispatch:
@@ -16,10 +20,23 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
-  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  TAG: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
 
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear la release si no existe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "AstroFilm ${TAG#v} 🌙" --notes-file .github/release-notes.md --target "$GITHUB_SHA"
+          fi
+
   build:
+    needs: prepare
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     strategy:

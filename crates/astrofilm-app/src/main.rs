@@ -318,6 +318,15 @@ fn screenshot(app: &mut AstroApp, ctx: &egui::Context) {
                     app.palette_query = arg.to_string();
                 }
                 "settings" => app.show_settings = true,
+                "provider" => {
+                    app.settings.provider.kind = match arg {
+                        "claude" => astrofilm_ai::ProviderKind::Claude,
+                        "ollama" => astrofilm_ai::ProviderKind::Ollama,
+                        "openai" => astrofilm_ai::ProviderKind::OpenAiCompatible,
+                        _ => astrofilm_ai::ProviderKind::Local,
+                    }
+                }
+                "scroll" => app.inspector_scroll = arg.parse().ok(),
                 "welcome" => {}
                 _ => log::warn!("paso de guion desconocido: {step}"),
             }

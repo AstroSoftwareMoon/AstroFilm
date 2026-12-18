@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=AstroFilm
+GenericName=Editor de vídeo
+Comment=Editor de vídeo escrito en Rust, con IA local o en la nube
+Exec=astrofilm %F
+Icon=astrofilm
+Terminal=false
+Categories=AudioVideo;Video;AudioVideoEditing;
+MimeType=video/mp4;video/quicktime;video/x-matroska;video/webm;
+Keywords=vídeo;video;editor;montaje;IA;

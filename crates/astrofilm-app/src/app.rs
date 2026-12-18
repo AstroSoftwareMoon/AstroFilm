@@ -128,6 +128,8 @@ pub struct AstroApp {
     pub chat: Vec<ChatItem>,
     pub chat_history: Vec<Turn>,
     pub chat_input: String,
+    pub chat_seen: usize,
+    pub inspector_scroll: Option<f32>,
     pub job: Option<(String, Receiver<JobMsg>)>,
     pub job_progress: Option<(f32, String)>,
 
@@ -207,10 +209,12 @@ impl AstroApp {
             playback,
             chat: vec![ChatItem {
                 role: ChatRole::Assistant,
-                text: "¡Hola! Soy tu copiloto de edición. Pídeme cosas como «quita los silencios», «corta al ritmo de la música», «versión vertical para TikTok» o «subtítulos». Cada petición se deshace con Ctrl+Z.".into(),
+                text: "¡Hola! Soy tu copiloto de edición. Pídeme cambios con tus palabras; cada petición se deshace con Ctrl+Z.".into(),
             }],
             chat_history: vec![],
             chat_input: String::new(),
+            chat_seen: 0,
+            inspector_scroll: None,
             job: None,
             job_progress: None,
             exports: vec![],

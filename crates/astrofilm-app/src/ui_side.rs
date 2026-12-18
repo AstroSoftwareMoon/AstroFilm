@@ -20,9 +20,15 @@ pub fn right_panel(app: &mut AstroApp, ui: &mut Ui) {
     ui.add_space(6.0);
     match app.right {
         RightTab::Inspector => {
-            egui::ScrollArea::vertical()
-                .auto_shrink([false, false])
-                .show(ui, |ui| inspector(app, ui));
+            let mut area = egui::ScrollArea::vertical().auto_shrink([false, false]);
+            if let Some(off) = if app.screenshot.is_some() {
+                app.inspector_scroll
+            } else {
+                app.inspector_scroll.take()
+            } {
+                area = area.vertical_scroll_offset(off);
+            }
+            area.show(ui, |ui| inspector(app, ui));
         }
         RightTab::Copilot => copilot(app, ui),
     }
@@ -621,6 +627,10 @@ fn copilot(app: &mut AstroApp, ui: &mut Ui) {
             for m in &app.chat {
                 bubble(ui, m);
             }
+            if app.chat.len() != app.chat_seen {
+                app.chat_seen = app.chat.len();
+                ui.scroll_to_cursor(Some(Align::BOTTOM));
+            }
             if app.busy() {
                 ui.horizontal(|ui| {
                     ui.add(egui::Spinner::new().color(PINK));
@@ -976,6 +986,7 @@ pub fn settings_window(app: &mut AstroApp, ctx: &egui::Context) {
     }
     let mut open = true;
     egui::Window::new("Ajustes")
+        .anchor(egui::Align2::CENTER_CENTER, vec2(0.0, 0.0))
         .open(&mut open)
         .resizable(false)
         .default_width(520.0)
